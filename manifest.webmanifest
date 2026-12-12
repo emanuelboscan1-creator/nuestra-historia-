@@ -1,0 +1,14 @@
+{
+  "name": "Nuestra historia",
+  "short_name": "Nuestra historia",
+  "description": "Un espacio para guardar recuerdos y momentos especiales.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12060f",
+  "theme_color": "#12060f",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
