@@ -346,7 +346,7 @@ all();setInterval(tick,1000);if(fresh)$('edit').click();
 (function(){
  const firebaseConfig={apiKey:"AIzaSyANwws4xW6VNOZym_42LinOPG_64771ijI",authDomain:"espuriditos.firebaseapp.com",projectId:"espuriditos",storageBucket:"espuriditos.firebasestorage.app",messagingSenderId:"720230755876",appId:"1:720230755876:web:3457579f52969f6354b2b1",measurementId:"G-WJF7WKFT15"};
  const msg=document.getElementById('authMsg'),authForms=document.getElementById('authForms'),spaceForms=document.getElementById('spaceForms');
- let auth,db,spaceId=localStorage.getItem('nh-space-id')||'',stopListen=null,remoteApplying=false;
+ let auth,db,spaceId='',stopListen=null,remoteApplying=false;
  const say=t=>msg.textContent=t;
  try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}catch(e){say('No se pudo iniciar Firebase: '+e.message);return;}
  const INVITE_CODE='estefania1010';
@@ -392,8 +392,10 @@ all();setInterval(tick,1000);if(fresh)$('edit').click();
  auth.onAuthStateChanged(async user=>{
   if(!user){if(stopListen)stopListen();spaceId='';localStorage.removeItem('nh-space-id');authForms.style.display='block';spaceForms.style.display='none';showPanel();return;}
   authForms.style.display='none';spaceForms.style.display='block';document.getElementById('signedAs').textContent='Sesión iniciada: '+user.email;
-  if(spaceId){try{const m=await db.doc('spaces/'+spaceId+'/members/'+user.uid).get();if(m.exists){watchSpace(spaceId);return;}localStorage.removeItem('nh-space-id');spaceId='';}catch(e){say('No se pudo comprobar el espacio: '+e.message)}}
-  showPanel();say('Ahora crea un espacio o únete con el código de la otra persona.');
+  // No restaurar automáticamente un espacio guardado: puede pertenecer a otra cuenta
+  // y provocar un error de permisos antes de que la persona pueda entrar.
+  localStorage.removeItem('nh-space-id');spaceId='';
+  showPanel();say('Sesión iniciada. Ahora crea un espacio o únete con el código de la otra persona.');
  });
 })();
 </script>
